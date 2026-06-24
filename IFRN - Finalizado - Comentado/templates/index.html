@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+<!-- Extendendo o template base.html -->
+
+{% block title %} Início {% endblock %}
+<!-- Definindo o título específico desta página -->
+
+{% block content %}
+<!-- Início do bloco de conteúdo específico -->
+
+    <main>
+        <!-- Início da seção principal da página -->
+        <section class="s-areas-site">
+            <!-- Início de uma seção sobre as áreas do site -->
+            <div class="container">
+                <!-- Contêiner para centralizar o conteúdo e limitar a largura -->
+
+                <div class="header">
+                    <!-- Cabeçalho da seção -->
+                    <h1>Conheça nossa instituição</h1>
+                    <!-- Título principal da seção -->
+                    <p>Fique por dentro das informações atualizadas sobre nossos cursos e professores. Acesse:</p>
+                    <!-- Descrição da seção -->
+                </div>
+
+                <div class="areas-wrapper">
+                    <!-- Contêiner para as áreas (cards) -->
+
+                    <a href="/cursos" class="card-area">
+                        <!-- Link para a página de cursos -->
+                        <div class="img-box">
+                            <!-- Caixa de imagem para o card de cursos -->
+                            <img src="../static/public/assets/images/pexels-christina-morillo-1181373.jpg" alt="">
+                            <!-- Imagem associada ao card de cursos -->
+                        </div>
+
+                        <div class="content">
+                            <!-- Conteúdo do card de cursos -->
+                            <h3>Cursos</h3>
+                            <!-- Título do card -->
+                            <p>Explore uma variedade de cursos disponíveis e desvende oportunidades educacionais sob medida para você.</p>
+                            <!-- Descrição do card -->
+                        </div>
+                    </a>
+
+                    <a href="/professores" class="card-area">
+                        <!-- Link para a página de professores -->
+                        <div class="img-box">
+                            <!-- Caixa de imagem para o card de professores -->
+                            <img src="../static/public/assets/images/pexels-max-fischer-5212649.jpg" alt="">
+                            <!-- Imagem associada ao card de professores -->
+                        </div>
+
+                        <div class="content">
+                            <!-- Conteúdo do card de professores -->
+                            <h3>Servidores</h3>
+                            <!-- Título do card -->
+                            <p>Desfrute de uma experiência completa ao conhecer em detalhes os perfis inspiradores dos servidores que compõem o Instituto.</p>
+                            <!-- Descrição do card -->
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+{% endblock %}
+<!-- Fim do bloco de conteúdo específico -->

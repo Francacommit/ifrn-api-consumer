@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+<!-- Extendendo o template base.html -->
+
+{% block title %} Servidores {% endblock %}
+<!-- Definindo o título específico desta página -->
+
+{% block content %}
+<!-- Início do bloco de conteúdo específico -->
+
+    <main>
+        <!-- Início da seção principal da página -->
+        <section class="s-servidores">
+            <!-- Seção para exibir informações sobre os servidores -->
+            <div class="container">
+                <!-- Contêiner para centralizar o conteúdo e limitar a largura -->
+
+                <h1>Servidores</h1>
+                <!-- Título da página -->
+
+                <nav class="breadcrumb">
+                    <!-- Navegação em trilha (breadcrumb) -->
+                    <ul class="items">
+                        <!-- Lista de itens da trilha -->
+                        {% for label, link in breadcrumb %}
+                            <!-- Loop para cada item na trilha -->
+                            <li class="page-item"><a href="{{ link }}">{{ label }}</a></li>
+                            <!-- Item da trilha com link e rótulo -->
+                        {% endfor %}
+                        <li class="page-item current">Servidores</li>
+                        <!-- Item atual da trilha (servidores) sem link -->
+                    </ul>
+                </nav>
+
+                <div class="servidores">
+                    <!-- Divisão para listar os servidores -->
+
+                    <aside class="sidebar">
+                        <!-- Barra lateral com filtros e informações adicionais -->
+                        <div class="fields">
+                            <!-- Campos de pesquisa e filtro -->
+                            <div class="search">
+                                <!-- Campo de pesquisa -->
+                                <input type="text" id="search-input" oninput="filterServidores()" placeholder="Pesquisar professor(a)...">
+                                <!-- Input para pesquisa de servidor -->
+                            </div>
+        
+                            <div class="filters">
+                                <!-- Filtros -->
+                                <label for="filtro">Filtrar por campus:</label>
+                                <!-- Rótulo para o filtro de campus -->
+                                <select id="filtro" onchange="filtrarServidores()">
+                                    <!-- Dropdown para seleção de campus -->
+                                    <option value="todos">Todos</option>
+                                    <!-- Opção padrão (todos) -->
+                                    {% set campus = [] %}
+                                    <!-- Lista para armazenar os campi encontrados -->
+                                    {% for c in html_professores %}
+                                        <!-- Loop para cada servidor -->
+                                        {% if c['campus'] not in campus %}
+                                            <!-- Verifica se o campus já foi adicionado à lista -->
+                                            {% set _ = campus.append(c['campus']) %}
+                                            <!-- Adiciona o campus à lista -->
+                                            <option value="{{ c['campus'].lower() }}">{{ c['campus'] }}</option>
+                                            <!-- Opção para cada campus encontrado -->
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+    
+                        <a href="https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/MTA4Mg==" target="_blank" class="mec-card">
+                            <!-- Informações sobre o cadastro no e-MEC -->
+                            <div class="content">
+                                <!-- Conteúdo do cartão do e-MEC -->
+                                <img src="../static/public/assets/images/e-mec-logo.png" alt="MEC" class="logo-mec">
+                                <!-- Logo do e-MEC -->
+                                <p>Consulte o cadastro do IFRN no Sistema do e-MEC</p>
+                                <!-- Descrição do cartão -->
+                            </div>
+    
+                            <img src="../static/public/assets/images/e-mec-qr-code.png" alt="MEC - qrcode" class="qrcode">
+                            <!-- QR Code do e-MEC -->
+                        </a>
+                    </aside>
+    
+                    <div class="main-content">
+                        <!-- Conteúdo principal (listagem de servidores) -->
+                        <div class="card-wrapper">
+                            <!-- Contêiner para os cartões de servidor -->
+                            {% for servidor in html_professores %}
+                                <!-- Loop para cada servidor -->
+                                <div class="card-servidores">
+                                    <!-- Cartão de servidor -->
+                                    <div class="header">
+                                        <!-- Cabeçalho do cartão -->
+                                        <div class="img-wrapper">
+                                            <!-- Envoltório para a imagem -->
+                                            <div class="img-box">
+                                                <!-- Caixa de imagem -->
+                                                <img src="{{ servidor['url_foto_75x100'] }}" alt="{{ servidor['nome'] }}">
+                                                <!-- Imagem do servidor -->
+                                            </div>
+                                        </div>
+
+                                        <div class="info-wrapper">
+                                            <!-- Envoltório de informações -->
+                                            <h3 class="title">{{ servidor['nome'] }}</h3>
+                                            <!-- Nome do servidor -->
+                                            <p>{{ servidor['categoria'] }}</p>
+                                            <!-- Categoria do servidor -->
+                                        </div>
+                                    </div>
+                                
+                                    <div class="content-wrapper">
+                                        <!-- Envoltório de conteúdo -->
+                                        <div class="content">
+                                            <!-- Conteúdo do cartão -->
+                                            <div class="info-wrapper">
+                                                <!-- Envoltório de informações -->
+                                                <h4 class="title">Campus</h4>
+                                                <!-- Rótulo para campus -->
+                                                <p class="campus">{{ servidor['campus'] }}</p>
+                                                <!-- Campus do servidor -->
+                                            </div>
+        
+                                            <div class="info-wrapper">
+                                                <!-- Envoltório de informações -->
+                                                <h4 class="title">Matrícula</h4>
+                                                <!-- Rótulo para matrícula -->
+                                                <p>{{ servidor['matricula'] }}</p>
+                                                <!-- Matrícula do servidor -->
+                                            </div>
+                                        </div>
+        
+                                        <div class="content">
+                                            <!-- Conteúdo do cartão -->
+                                            <div class="info-wrapper">
+                                                <!-- Envoltório de informações -->
+                                                <h4 class="title">Jornada de trabalho</h4>
+                                                <!-- Rótulo para jornada de trabalho -->
+                                                <p>{{ servidor['jornada_trabalho'] }}</p>
+                                                <!-- Jornada de trabalho do servidor -->
+                                            </div>
+                                        </div>
+        
+                                        <div class="content">
+                                            <!-- Conteúdo do cartão -->
+                                            <div class="info-wrapper">
+                                                <!-- Envoltório de informações -->
+                                                <h4 class="title">Cargo</h4>
+                                                <!-- Rótulo para cargo -->
+                                                <p>{{ servidor['cargo'] }}</p>
+                                                <!-- Cargo do servidor -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+<!-- Fim do bloco de conteúdo específico -->
+{% endblock %}

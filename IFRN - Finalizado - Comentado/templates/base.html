@@ -1,0 +1,68 @@
+<!-- Define o tipo de documento HTML -->
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <!-- Configuração de caracteres e escala de visualização -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título da página usando um bloco que pode ser preenchido por templates específicos -->
+    <title>{% block title %} {% endblock %} - Projeto Web com Python</title>
+
+    <!-- Ícone da página -->
+    <link rel="shortcut icon" href="../static/public/assets/images/favicon.png" type="image/x-icon">
+
+    <!-- Importa o arquivo CSS principal do projeto -->
+    <!-- Project main styles -->
+    <link rel="stylesheet" href="../static/public/styles/main.css">
+    <!-- END Project main styles -->
+</head>
+
+<body>
+    <!-- Cabeçalho da página -->
+    <header>
+        <!-- Contêiner para centralizar o conteúdo e limitar a largura -->
+        <div class="container">
+            <!-- Link para a página inicial com o logotipo -->
+            <a href="/" class="logo">
+                <img src="../static/public/assets/images/logo.png" alt="Logo branca - IFRN">
+            </a>
+            <!-- Link fictício para login/cadastro com ícone e texto -->
+            <a href="#" class="btn-login">
+                <div class="icon">
+                    <img src="../static/public/assets/icons/log-in.svg" alt="Login">
+                </div>
+                <!-- Texto de login ou cadastro -->
+                <p>
+                    login ou<br>
+                    cadastre-se
+                </p>
+            </a>
+        </div>
+    </header>
+
+    <!-- Bloco de conteúdo variável, a ser preenchido por templates específicos -->
+    {% block content %} {% endblock %}
+
+    <!-- Rodapé da página -->
+    <footer>
+        <!-- Divisão para informações de direitos autorais -->
+        <div class="copyright">
+            <!-- Texto de copyright com ano e informações adicionais -->
+            <p>© 2023 | Alguns direitos reservados | Projeto web com Python</p>
+        </div>
+        <!-- Divisão para informações de direitos autorais em dispositivos móveis -->
+        <div class="copyright mobile">
+            <!-- Texto de copyright adaptado para dispositivos móveis -->
+            <p>© 2023 <br> Alguns direitos reservados <br> Projeto web com Python</p>
+        </div>
+    </footer>
+
+    <!-- Importa o script JavaScript principal do projeto -->
+    <!-- Project main styles -->
+    <script src="../static/public/scripts/main.js"></script>
+    <!-- END Project main styles -->
+</body>
+
+</html>

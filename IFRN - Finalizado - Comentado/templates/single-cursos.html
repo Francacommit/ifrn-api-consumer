@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+<!-- Extendendo o template base.html -->
+
+{% block title %} {{ html_cursos['descricao'] }} {% endblock %}
+<!-- Definindo o título específico desta página usando a descrição do curso -->
+
+{% block content %}
+<!-- Início do bloco de conteúdo específico -->
+
+    <main>
+        <!-- Início da seção principal da página -->
+        <section class="s-main-course">
+            <!-- Seção para exibir informações detalhadas sobre um curso específico -->
+            <div class="container">
+                <!-- Contêiner para centralizar o conteúdo e limitar a largura -->
+
+                <nav class="breadcrumb">
+                    <!-- Navegação em trilha (breadcrumb) -->
+                    <ul class="items">
+                        <!-- Lista de itens da trilha -->
+                        {% for label, link in breadcrumb %}
+                            <!-- Loop para cada item na trilha -->
+                            <li class="page-item"><a href="{{ link }}">{{ label }}</a></li>
+                            <!-- Item da trilha com link e rótulo -->
+                        {% endfor %}
+                        <li class="page-item current">{{ html_cursos['descricao'] }}</li>
+                        <!-- Item atual da trilha (descrição do curso) sem link -->
+                    </ul>
+                </nav>
+                
+                <div class="course-content">
+                    <!-- Conteúdo específico para exibir detalhes do curso -->
+
+                    <aside class="sidebar">
+                        <!-- Barra lateral com informações adicionais -->
+                        <h1>{{ html_cursos['descricao'] }}</h1>
+                        <!-- Título do curso -->
+
+                        <div class="infos">
+                            <!-- Informações do curso -->
+        
+                                <div class="content-wrapper">
+                                    <!-- Envoltório de conteúdo -->
+                                    <div class="content">
+                                        <!-- Conteúdo -->
+                                        <h4 class="title">Modalidade:</h4>
+                                        <!-- Rótulo para modalidade -->
+                                        <p>{{ html_cursos['modalidade'] }}</p>
+                                        <!-- Modalidade do curso -->
+                                    </div>
+
+                                    <div class="content">
+                                        <!-- Conteúdo -->
+                                        <h4 class="title">Carga Horária:</h4>
+                                        <!-- Rótulo para carga horária -->
+                                        <p>{{ html_cursos['carga_horaria'] }}</p>
+                                        <!-- Carga horária do curso -->
+                                    </div>
+                                </div>
+
+                                <div class="content-wrapper">
+                                    <!-- Envoltório de conteúdo -->
+                                    <div class="content">
+                                        <!-- Conteúdo -->
+                                        <h4 class="title">Coordenador:</h4>
+                                        <!-- Rótulo para coordenador -->
+                                        <p>{{ html_cursos['coordenador'] }}</p>
+                                        <!-- Coordenador do curso -->
+                                    </div>
+
+                                    <div class="content">
+                                        <!-- Conteúdo -->
+                                        <h4 class="title">Diretoria:</h4>
+                                        <!-- Rótulo para diretoria -->
+                                        <p>{{ html_cursos['diretoria'] }}</p>
+                                        <!-- Diretoria do curso -->
+                                    </div>
+                                </div>
+                            </div>
+                        
+                        <a href="https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/MTA4Mg==" target="_blank" class="mec-card">
+                            <!-- Informações sobre o cadastro no e-MEC -->
+                            <div class="content">
+                                <!-- Conteúdo do cartão do e-MEC -->
+                                <img src="../static/public/assets/images/e-mec-logo.png" alt="MEC" class="logo-mec">
+                                <!-- Logo do e-MEC -->
+                                <p>Consulte o cadastro do IFRN no Sistema do e-MEC</p>
+                                <!-- Descrição do cartão -->
+                            </div>
+    
+                            <img src="../static/public/assets/images/e-mec-qr-code.png" alt="MEC - qrcode" class="qrcode">
+                            <!-- QR Code do e-MEC -->
+                        </a>
+                    </aside>
+                    
+                    <div class="main-content">
+                        <!-- Conteúdo principal (listagem de componentes curriculares) -->
+                        <h2>Componentes curriculares</h2>
+                        <!-- Título para a lista de componentes curriculares -->
+
+                        <ul class="components-wrapper">
+                            <!-- Lista de componentes curriculares -->
+                            {% for componente in html_cursos['componentes_curriculares'] %}
+                                <!-- Loop para cada componente curricular -->
+                                <li><p>{{ componente }}</p></li>
+                                <!-- Item da lista com o nome do componente curricular -->
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+<!-- Fim do bloco de conteúdo específico -->
+{% endblock %}

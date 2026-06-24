@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+<!-- Extendendo o template base.html -->
+
+{% block title %} Página não encontrada {% endblock %}
+<!-- Definindo o título específico desta página -->
+
+{% block content %}
+<!-- Início do bloco de conteúdo específico -->
+
+    <main>
+        <!-- Início da seção principal da página -->
+        <section class="s-not-found">
+            <!-- Seção para a página de erro 404 (página não encontrada) -->
+            <div class="container">
+                <!-- Contêiner para centralizar o conteúdo e limitar a largura -->
+
+                <div class="content">
+                    <!-- Conteúdo da seção -->
+
+                    <div class="header">
+                        <!-- Cabeçalho da seção -->
+                        <h1>404</h1>
+                        <!-- Código de erro 404 -->
+                        <img src="../static/public/assets/icons/404-error.svg" alt="404 not found">
+                        <!-- Ícone de erro 404 -->
+                    </div>
+
+                    <p>A página que você tentou acessar não está disponível :/</p>
+                    <!-- Mensagem indicando que a página não está disponível -->
+
+                    <div class="button">
+                        <!-- Divisão para um botão -->
+                        <a href="/" class="btn primary">Voltar para o início</a>
+                        <!-- Link para retornar à página inicial -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+{% endblock %}
+<!-- Fim do bloco de conteúdo específico -->
